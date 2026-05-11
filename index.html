@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chris · Nano Banana Pro Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!-- 載入 Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --white: #F4F4F0;
+    --cream: #EEEEE8;
+    --black: #1A1A18;
+    --gray: #6B6B65;
+    --light-gray: #D8D8D2;
+    --accent: #E8E020;
+    --accent2: #2A8C3F;
+    --banana: #F5D800;
+    --card-bg: #FFFFFF;
+    --border: #D0D0C8;
+    --tag-bg: #EEEEE8;
+    --shadow: 0 4px 24px rgba(26,26,24,0.06);
+    --shadow-hover: 0 12px 32px rgba(26,26,24,0.12);
+    --radius: 12px;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Noto Sans TC', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main { flex: 1; }
+
+  /* ─── NAV ─── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(244,244,240,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--black);
+    transition: transform var(--transition);
+  }
+  .nav-logo:hover { transform: scale(1.02); }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--banana);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    border: 2px solid var(--black);
+    box-shadow: 2px 2px 0 var(--black);
+  }
+  .logo-text { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+  .logo-sub { font-size: 11px; color: var(--gray); letter-spacing: 0.08em; font-weight: 500; text-transform: uppercase; }
+
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+
+  .nav-search {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px;
+    width: 240px; transition: border-color var(--transition);
+  }
+  .nav-search:focus-within { border-color: var(--black); }
+  .nav-search input {
+    border: none; background: none; outline: none;
+    font-family: var(--font-body); font-size: 13px; color: var(--black);
+    width: 100%;
+  }
+  .nav-search svg { color: var(--gray); flex-shrink: 0; }
+
+  .btn-admin {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--black); color: var(--white);
+    border: none; border-radius: 8px; padding: 8px 16px;
+    font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: opacity var(--transition);
+  }
+  .btn-admin:hover, .btn-admin:focus-visible { opacity: 0.8; outline: 2px solid var(--banana); outline-offset: 2px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 64px 32px 48px;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-left h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900; line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .hero-left h1 span { color: var(--accent2); }
+  .hero-left p {
+    margin-top: 16px; color: var(--gray);
+    font-size: 16px; line-height: 1.6; max-width: 480px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--banana); color: var(--black);
+    border: 2px solid var(--black); border-radius: 6px;
+    padding: 4px 10px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.06em; margin-bottom: 20px;
+    box-shadow: 2px 2px 0 var(--black);
+  }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: var(--font-display); font-size: 36px; font-weight: 900; color: var(--black); }
+  .stat-label { font-size: 13px; color: var(--gray); margin-top: 4px; font-weight: 500; }
+
+  /* ─── FILTER BAR ─── */
+  .filter-bar {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 32px 32px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .filter-label { font-size: 12px; font-weight: 700; color: var(--gray); letter-spacing: 0.06em; margin-right: 8px; }
+  .filter-btn {
+    padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--card-bg);
+    color: var(--gray); cursor: pointer; transition: var(--transition);
+    font-family: var(--font-body);
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  /* ─── GRID ─── */
+  .grid-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px 80px; }
+  .prompt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer; display: flex; flex-direction: column; height: 100%;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .card-img, .card-img-placeholder {
+    width: 100%; height: 200px; background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; flex-shrink: 0;
+  }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+  .card:hover .card-img img { transform: scale(1.05); }
+  .card-img-placeholder {
+    background: linear-gradient(135deg, var(--cream) 0%, #E0E0D8 100%);
+    flex-direction: column; gap: 8px; color: var(--light-gray);
+  }
+  .card-img-placeholder svg { width: 40px; height: 40px; }
+  .card-img-placeholder span { font-size: 13px; font-weight: 500; }
+
+  .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .card-category {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent2); margin-bottom: 8px; text-transform: uppercase;
+  }
+  .card-title {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 18px; line-height: 1.3; margin-bottom: 10px; color: var(--black);
+  }
+  .card-desc {
+    font-size: 13px; color: var(--gray); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-prompt-preview {
+    margin-top: auto; padding-top: 16px;
+  }
+  .prompt-text-box {
+    background: var(--cream); border-radius: 6px; padding: 10px 12px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--gray);
+    border: 1px solid var(--border);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden; line-height: 1.5;
+  }
+  .card-footer {
+    padding: 16px 20px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; background: var(--white);
+  }
+  .card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 4px 8px; border-radius: 4px; font-weight: 500;
+    background: var(--tag-bg); color: var(--gray); border: 1px solid var(--border);
+  }
+  .card-actions { display: flex; gap: 8px; }
+  .btn-copy, .btn-view {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 500; padding: 6px 12px;
+    border-radius: 6px; border: 1px solid var(--border);
+    cursor: pointer; transition: var(--transition); font-family: var(--font-body);
+  }
+  .btn-copy { background: var(--black); color: var(--white); border-color: var(--black); }
+  .btn-copy:hover { background: #333; }
+  .btn-view { background: var(--card-bg); color: var(--gray); }
+  .btn-view:hover { background: var(--cream); border-color: var(--gray); }
+
+  /* ─── MODALS ─── */
+  .modal-overlay {
+    display: flex; position: fixed; inset: 0;
+    background: rgba(26,26,24,0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    z-index: 1000; align-items: center; justify-content: center; padding: 24px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: auto; }
+  .modal {
+    background: var(--card-bg); border-radius: 16px;
+    max-width: 680px; width: 100%; max-height: 90vh;
+    overflow-y: auto; box-shadow: 0 24px 64px rgba(26,26,24,0.3);
+    border: 1px solid var(--border); transform: translateY(20px); transition: transform 0.3s ease;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-header { padding: 24px 28px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .modal-close {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; color: var(--gray); font-size: 16px; transition: var(--transition);
+  }
+  .modal-close:hover { background: var(--border); color: var(--black); }
+  .modal-img { margin: 20px 28px 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); max-height: 400px; display: flex; align-items: center; justify-content: center; background: var(--cream); }
+  .modal-img img { width: 100%; height: auto; max-height: 400px; object-fit: contain; display: block; }
+  .modal-body { padding: 24px 28px 28px; }
+  .modal-category { font-size: 12px; font-weight: 700; color: var(--accent2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .modal-title { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
+  .modal-desc { font-size: 15px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+  .modal-section-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--black); text-transform: uppercase; margin-bottom: 12px; }
+  .modal-prompt {
+    background: var(--black); color: #E8E8E0;
+    border-radius: 10px; padding: 20px; font-family: var(--font-mono);
+    font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+    margin-bottom: 24px; position: relative;
+  }
+  .copy-prompt-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,0.15); color: #fff;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;
+    padding: 6px 12px; font-size: 12px; cursor: pointer;
+    font-family: var(--font-body); font-weight: 500; transition: background var(--transition);
+  }
+  .copy-prompt-btn:hover { background: rgba(255,255,255,0.25); }
+  .modal-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ─── LOGIN MODAL ─── */
+  .login-modal {
+    background: var(--card-bg); border-radius: 16px;
+    max-width: 400px; width: 100%; box-shadow: 0 24px 64px rgba(26,26,24,0.3);
+    border: 1px solid var(--border); padding: 40px; transform: translateY(20px); transition: transform 0.3s ease;
+  }
+  .modal-overlay.open .login-modal { transform: translateY(0); }
+  .login-logo { text-align: center; margin-bottom: 32px; }
+  .login-logo .logo-icon { margin: 0 auto 16px; width: 56px; height: 56px; font-size: 28px; }
+  .login-logo h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
+  .login-logo p { font-size: 14px; color: var(--gray); margin-top: 8px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--gray); letter-spacing: 0.06em; margin-bottom: 8px; text-transform: uppercase; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 1px solid var(--border);
+    border-radius: 8px; font-family: var(--font-body); font-size: 14px;
+    background: var(--white); color: var(--black); outline: none; transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--black); box-shadow: 0 0 0 3px rgba(26,26,24,0.05); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .btn-primary {
+    width: 100%; padding: 14px; background: var(--black); color: var(--white);
+    border: none; border-radius: 8px; font-family: var(--font-body);
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity var(--transition);
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .login-error { color: #D32F2F; font-size: 13px; margin-top: 16px; text-align: center; display: none; font-weight: 500; background: #FFEBEE; padding: 8px; border-radius: 6px; }
+
+  /* ─── ADMIN PANEL ─── */
+  #admin-panel {
+    display: flex; position: fixed; inset: 0;
+    background: var(--white); z-index: 2000; overflow-y: auto;
+    flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+  }
+  #admin-panel.open { opacity: 1; pointer-events: auto; }
+  .admin-nav {
+    background: var(--black); color: var(--white);
+    padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; position: sticky; top: 0; z-index: 10;
+  }
+  .admin-nav-left { display: flex; align-items: center; gap: 16px; }
+  .admin-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: 0.02em; }
+  .admin-badge { background: var(--banana); color: var(--black); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.08em; }
+  .btn-exit-admin {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.1); color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+    padding: 8px 16px; font-size: 13px; cursor: pointer; font-family: var(--font-body); transition: var(--transition);
+  }
+  .btn-exit-admin:hover { background: rgba(255,255,255,0.2); }
+
+  .admin-content { max-width: 1100px; margin: 0 auto; padding: 40px 32px; width: 100%; flex: 1; }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+  .admin-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow);
+  }
+  .admin-card-title {
+    font-family: var(--font-display); font-size: 22px; font-weight: 700;
+    margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .admin-list { display: flex; flex-direction: column; gap: 12px; }
+  .admin-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--white); gap: 16px; transition: var(--transition);
+  }
+  .admin-item:hover { border-color: var(--black); }
+  .admin-item-info { flex: 1; min-width: 0; }
+  .admin-item-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--black); }
+  .admin-item-meta { font-size: 13px; color: var(--gray); margin-top: 4px; }
+  .admin-item-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn-edit, .btn-delete {
+    font-size: 13px; padding: 6px 12px; border-radius: 6px;
+    border: 1px solid var(--border); cursor: pointer; font-family: var(--font-body);
+    font-weight: 500; transition: var(--transition);
+  }
+  .btn-edit { background: var(--cream); color: var(--gray); }
+  .btn-edit:hover { background: var(--border); color: var(--black); }
+  .btn-delete { background: #FFEBEE; color: #D32F2F; border-color: #FFCDD2; }
+  .btn-delete:hover { background: #FFCDD2; }
+
+  .img-upload-area {
+    border: 2px dashed var(--border); border-radius: 8px;
+    padding: 32px 24px; text-align: center; cursor: pointer;
+    transition: var(--transition); position: relative; background: var(--cream);
+  }
+  .img-upload-area:hover { border-color: var(--black); background: #EAEAEA; }
+  .img-upload-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .img-upload-area svg { color: var(--gray); margin-bottom: 12px; width: 36px; height: 36px; }
+  .img-upload-area p { font-size: 14px; color: var(--black); font-weight: 500; }
+  .img-preview { width: 100%; border-radius: 8px; margin-top: 16px; max-height: 200px; object-fit: cover; display: none; border: 1px solid var(--border); }
+
+  .admin-tabs { display: flex; gap: 0; margin-bottom: 32px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--cream); }
+  .admin-tab { flex: 1; padding: 12px 0; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; background: transparent; color: var(--gray); border: none; font-family: var(--font-body); transition: var(--transition); }
+  .admin-tab:hover { color: var(--black); }
+  .admin-tab.active { background: var(--black); color: var(--white); }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 40px; right: 40px; z-index: 9999;
+    background: var(--black); color: var(--white);
+    border-radius: 10px; padding: 14px 24px;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.02em;
+    box-shadow: 0 12px 32px rgba(26,26,24,0.24);
+    transform: translateY(100px) scale(0.9); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0) scale(1); opacity: 1; }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state {
+    grid-column: 1/-1; text-align: center; padding: 80px 32px; color: var(--gray);
+  }
+  .empty-state svg { width: 64px; height: 64px; color: var(--light-gray); margin-bottom: 20px; }
+  .empty-state h3 { font-family: var(--font-display); font-size: 24px; color: var(--black); margin-bottom: 8px; }
+  .empty-state p { font-size: 15px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border); padding: 32px;
+    text-align: center; color: var(--gray); font-size: 13px; background: var(--white);
+  }
+  footer strong { color: var(--black); font-weight: 700; }
+
+  @media (max-width: 640px) {
+    header { padding: 0 16px; }
+    .nav-search { display: none; }
+    .hero { padding: 40px 16px 32px; gap: 24px; }
+    .hero-stats { gap: 20px; }
+    .filter-bar, .grid-wrap { padding-left: 16px; padding-right: 16px; }
+    .prompt-grid { grid-template-columns: 1fr; }
+    .toast { bottom: 20px; right: 20px; left: 20px; text-align: center; }
+    .modal-header, .modal-body { padding: 20px; }
+    .admin-nav { padding: 0 16px; }
+    .admin-content { padding: 24px 16px; }
+    .admin-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="nav-logo" href="#" aria-label="返回首頁">
+    <div class="logo-icon">🍌</div>
+    <div>
+      <div class="logo-text">Chris</div>
+      <div class="logo-sub">Nano Banana Pro</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="搜尋提示詞、標籤或描述…">
+    </div>
+    <button class="btn-admin" onclick="showLogin()" aria-label="後台管理登入">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      管理
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">🍌 Nano Banana Pro</div>
+      <h1>我的<span>提示詞</span><br>收藏庫</h1>
+      <p>精心整理的 AI 提示詞收藏，每一條都經過實測，附上範例圖片與詳細說明。激發無限靈感。</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="stat-count">0</div>
+        <div class="stat-label">提示詞總數</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-cats">0</div>
+        <div class="stat-label">應用分類</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-bar">
+    <span class="filter-label">篩選分類</span>
+    <div id="filter-buttons" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="filter-btn active" data-cat="all" onclick="filterCards('all', this)">全部</button>
+    </div>
+  </section>
+
+  <section class="grid-wrap">
+    <div class="prompt-grid" id="prompt-grid">
+      <!-- Cards rendered via JS -->
+    </div>
+  </section>
+</main>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detail-modal" onclick="closeDetailModal(event)" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-category" id="m-cat"></div>
+        <div class="modal-title" id="m-title"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()" aria-label="關閉視窗">✕</button>
+    </div>
+    <div class="modal-img" id="m-img-wrap" style="display:none">
+      <img id="m-img" src="" alt="提示詞範例圖">
+    </div>
+    <div class="modal-body">
+      <div class="modal-desc" id="m-desc"></div>
+      <div class="modal-section-title">提示詞 Prompt</div>
+      <div class="modal-prompt" id="m-prompt">
+        <button class="copy-prompt-btn" onclick="copyPrompt()">複製</button>
+        <span id="m-prompt-text"></span>
+      </div>
+      <div class="modal-section-title">標籤 Tags</div>
+      <div class="modal-tags" id="m-tags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal" onclick="closeLoginModal(event)" role="dialog" aria-modal="true">
+  <div class="login-modal">
+    <div class="login-logo">
+      <div class="logo-icon">🍌</div>
+      <h2>後台登入</h2>
+      <p>請輸入系統管理員密碼以進入編輯模式</p>
+    </div>
+    <div class="form-group">
+      <label for="login-user">帳號</label>
+      <input type="text" id="login-user" placeholder="admin" value="admin">
+    </div>
+    <div class="form-group">
+      <label for="login-pass">密碼</label>
+      <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">安全登入</button>
+    <div class="login-error" id="login-error">密碼錯誤，請重新確認</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel" role="dialog" aria-modal="true">
+  <div class="admin-nav">
+    <div class="admin-nav-left">
+      <span style="font-size:24px">🍌</span>
+      <span class="admin-title">後台管理中心</span>
+      <span class="admin-badge">ADMIN</span>
+    </div>
+    <button class="btn-exit-admin" onclick="exitAdmin()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      返回前台
+    </button>
+  </div>
+  <div class="admin-content">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('add', this)">➕ 新增 / 編輯</button>
+      <button class="admin-tab" onclick="switchAdminTab('list', this)">📋 提示詞列表</button>
+    </div>
+
+    <!-- ADD FORM -->
+    <div id="tab-add">
+      <div class="admin-card">
+        <div class="admin-card-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span id="form-mode-title">新增提示詞</span>
+        </div>
+        <input type="hidden" id="edit-id" value="">
+        <div class="admin-grid">
+          <div>
+            <div class="form-group">
+              <label for="f-title">標題 *</label>
+              <input type="text" id="f-title" placeholder="例如：電影感寫實人像">
+            </div>
+            <div class="form-group">
+              <label for="f-category">分類</label>
+              <input type="text" id="f-category" placeholder="例如：人像、風景、UI 設計...">
+            </div>
+            <div class="form-group">
+              <label for="f-desc">描述</label>
+              <textarea id="f-desc" rows="3" placeholder="簡短說明這組提示詞的用途、適用模型與預期效果"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="f-tags">標籤（請以半形逗號分隔）</label>
+              <input type="text" id="f-tags" placeholder="例如：寫實, 電影光, 8k">
+            </div>
+          </div>
+          <div>
+            <div class="form-group">
+              <label for="f-prompt">提示詞內容 *</label>
+              <textarea id="f-prompt" rows="5" placeholder="在此貼上完整的 Prompt..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>範例圖片 (建議使用圖片網址以節省容量)</label>
+              <div class="img-upload-area" id="upload-area">
+                <input type="file" accept="image/*" id="img-input" onchange="handleImageUpload(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <p>點擊或拖曳上傳圖片</p>
+                <p style="font-size:12px;margin-top:6px;color:var(--gray)">限制 500KB 內 (Base64)</p>
+              </div>
+              <img class="img-preview" id="img-preview" alt="預覽圖">
+              <div style="margin-top:12px">
+                <div class="form-group" style="margin:0">
+                  <input type="text" id="f-img-url" placeholder="或直接貼上圖片的外部網址 (推薦)" oninput="handleUrlInput(this)">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px; border-top: 1px solid var(--border); padding-top: 24px;">
+          <button class="btn-primary" style="max-width:240px" onclick="savePrompt()">💾 儲存提示詞</button>
+          <button class="btn-edit" style="padding:12px 24px;font-size:14px" onclick="resetForm()">清除表單</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST -->
+    <div id="tab-list" style="display:none">
+      <div class="admin-card">
+        <div class="admin-card-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          提示詞列表（共 <span id="admin-count">0</span> 條）
+        </div>
+        <div class="admin-list" id="admin-list-wrap">
+          <!-- List rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <strong>Chris</strong> · Nano Banana Pro Prompts · 專屬私人提示詞收藏庫
+</footer>
+
+<script>
+// ─── SUPABASE INITIALIZATION ────────────────────────────────
+const supabaseUrl = 'https://yfqarovykfhkzhbnnozo.supabase.co';
+const supabaseKey = 'sb_publishable_t1jpYSOAAuaJwDTDHyHc0g_iG9UZ8x6';
+const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+const ADMIN_PASS = 'banana2024'; // 請在正式上線前修改
+
+let prompts = [];
+let currentFilter = 'all';
+let editingId = null;
+let currentImgData = '';
+
+// ─── DB OPERATIONS (Async) ─────────────────────────────────
+async function loadData() {
+  try {
+    const { data, error } = await supabase
+      .from('prompts')
+      .select('*')
+      .order('createdAt', { ascending: false });
+      
+    if (error) throw error;
+    return data || [];
+  } catch (err) {
+    console.error('Supabase 載入失敗:', err);
+    showToast('❌ 無法載入資料庫，請檢查連線');
+    return [];
+  }
+}
+
+// ─── RENDER ────────────────────────────────────────────────
+function getCategories() {
+  const s = new Set();
+  prompts.forEach(p => { if (p.category) s.add(p.category); });
+  return [...s];
+}
+
+function renderFilterButtons() {
+  const cats = getCategories();
+  const wrap = document.getElementById('filter-buttons');
+  wrap.innerHTML = `<button class="filter-btn ${currentFilter==='all'?'active':''}" data-cat="all" onclick="filterCards('all', this)">全部</button>`;
+  cats.forEach(c => {
+    const active = currentFilter === c ? ' active' : '';
+    wrap.innerHTML += `<button class="filter-btn${active}" data-cat="${esc(c)}" onclick="filterCards('${esc(c)}', this)">${esc(c)}</button>`;
+  });
+}
+
+function renderStats() {
+  document.getElementById('stat-count').textContent = prompts.length;
+  document.getElementById('stat-cats').textContent = getCategories().length;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('prompt-grid');
+  const filtered = currentFilter === 'all' ? prompts : prompts.filter(p => p.category === currentFilter);
+  const search = document.getElementById('search-input').value.toLowerCase().trim();
+  const final = search ? filtered.filter(p =>
+    (p.title||'').toLowerCase().includes(search) ||
+    (p.prompt||'').toLowerCase().includes(search) ||
+    (p.desc||'').toLowerCase().includes(search) ||
+    (p.tags||[]).some(t => t.toLowerCase().includes(search))
+  ) : filtered;
+
+  if (!final.length) {
+    grid.innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>${prompts.length ? '沒有符合的結果' : '尚無提示詞'}</h3>
+      <p>${prompts.length ? '請嘗試其他關鍵字或分類' : '請登入後台管理新增你的第一條提示詞'}</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = final.map(p => {
+    const tagsHtml = (p.tags||[]).slice(0,4).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+    const imgHtml = p.image
+      ? `<div class="card-img"><img src="${p.image}" alt="${esc(p.title)}" loading="lazy"></div>`
+      : `<div class="card-img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>無範例圖片</span></div>`;
+    return `<article class="card" onclick="openModal('${p.id}')">
+      ${imgHtml}
+      <div class="card-body">
+        <div class="card-category">${p.category ? esc(p.category) : '未分類'}</div>
+        <h3 class="card-title">${esc(p.title)}</h3>
+        ${p.desc ? `<div class="card-desc">${esc(p.desc)}</div>` : ''}
+        <div class="card-prompt-preview">
+          <div class="prompt-text-box">${esc(p.prompt)}</div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-tags">${tagsHtml}</div>
+        <div class="card-actions">
+          <button class="btn-copy" onclick="event.stopPropagation();copyText('${esc(p.prompt).replace(/'/g,"\\'")}')" aria-label="複製提示詞">複製</button>
+          <button class="btn-view" onclick="event.stopPropagation();openModal('${p.id}')">查看</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function renderAll() {
+  renderFilterButtons();
+  renderStats();
+  renderGrid();
+}
+
+// ─── FILTER / SEARCH ───────────────────────────────────────
+function filterCards(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+document.getElementById('search-input').addEventListener('input', () => renderGrid());
+
+// ─── MODALS & KEYBOARD A11Y ────────────────────────────────
+let currentPromptText = '';
+function openModal(id) {
+  const p = prompts.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('m-cat').textContent = p.category || '未分類';
+  document.getElementById('m-title').textContent = p.title;
+  document.getElementById('m-desc').textContent = p.desc || '';
+  document.getElementById('m-prompt-text').textContent = p.prompt;
+  currentPromptText = p.prompt;
+  const imgWrap = document.getElementById('m-img-wrap');
+  if (p.image) {
+    document.getElementById('m-img').src = p.image;
+    imgWrap.style.display = 'flex';
+  } else { imgWrap.style.display = 'none'; }
+  const tagsWrap = document.getElementById('m-tags');
+  tagsWrap.innerHTML = (p.tags||[]).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  document.getElementById('detail-modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('detail-modal').classList.remove('open'); }
+function closeDetailModal(e) { if (e.target === e.currentTarget) closeModal(); }
+function copyPrompt() { copyText(currentPromptText); }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal();
+    document.getElementById('login-modal').classList.remove('open');
+  }
+});
+
+// ─── LOGIN ─────────────────────────────────────────────────
+function showLogin() {
+  document.getElementById('login-modal').classList.add('open');
+  document.getElementById('login-error').style.display = 'none';
+  setTimeout(() => document.getElementById('login-pass').focus(), 100);
+}
+function closeLoginModal(e) { if (e.target === e.currentTarget) document.getElementById('login-modal').classList.remove('open'); }
+function doLogin() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if (user === 'admin' && pass === ADMIN_PASS) {
+    document.getElementById('login-modal').classList.remove('open');
+    document.getElementById('login-pass').value = ''; 
+    openAdmin();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('login-pass').value = '';
+    document.getElementById('login-pass').focus();
+  }
+}
+
+// ─── ADMIN ─────────────────────────────────────────────────
+function openAdmin() {
+  document.getElementById('admin-panel').classList.add('open');
+  renderAdminList();
+}
+function exitAdmin() { document.getElementById('admin-panel').classList.remove('open'); }
+
+function switchAdminTab(tab, btn) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-add').style.display = tab === 'add' ? 'block' : 'none';
+  document.getElementById('tab-list').style.display = tab === 'list' ? 'block' : 'none';
+  if (tab === 'list') renderAdminList();
+}
+
+function renderAdminList() {
+  const wrap = document.getElementById('admin-list-wrap');
+  document.getElementById('admin-count').textContent = prompts.length;
+  if (!prompts.length) {
+    wrap.innerHTML = '<div style="text-align:center;padding:40px;color:var(--gray);font-size:14px">尚無提示詞，請前往新增</div>';
+    return;
+  }
+  wrap.innerHTML = prompts.map(p => `
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <div class="admin-item-title">${esc(p.title)}</div>
+        <div class="admin-item-meta">${p.category||'未分類'} · ${(p.tags||[]).join(', ')||'無標籤'}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn-edit" onclick="editPrompt('${p.id}')">編輯</button>
+        <button class="btn-delete" onclick="deletePrompt('${p.id}')">刪除</button>
+      </div>
+    </div>`).join('');
+}
+
+// ─── CRUD (Supabase Integrated) ────────────────────────────
+async function savePrompt() {
+  const title = document.getElementById('f-title').value.trim();
+  const promptText = document.getElementById('f-prompt').value.trim();
+  if (!title || !promptText) { showToast('⚠️ 請確實填寫「標題」與「提示詞內容」'); return; }
+
+  // UI 狀態切換為儲存中
+  const saveBtn = document.querySelector('.btn-primary[onclick="savePrompt()"]');
+  const originalText = saveBtn.innerHTML;
+  saveBtn.innerHTML = '💾 儲存中...';
+  saveBtn.disabled = true;
+
+  const tagsRaw = document.getElementById('f-tags').value.trim();
+  const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
+  const imgUrl = document.getElementById('f-img-url').value.trim();
+  const image = currentImgData || imgUrl || '';
+
+  const id = editingId || ('p_' + Date.now());
+  const obj = {
+    id,
+    title,
+    prompt: promptText,
+    category: document.getElementById('f-category').value.trim(),
+    desc: document.getElementById('f-desc').value.trim(),
+    tags,
+    image,
+    updatedAt: Date.now()
+  };
+
+  if (!editingId) obj.createdAt = Date.now();
+
+  try {
+    // 寫入 Supabase (Upsert：如果 ID 存在就更新，不存在就新增)
+    const { error } = await supabase.from('prompts').upsert(obj);
+    if (error) throw error;
+
+    // 成功後更新本地陣列，避免重新拉取 API
+    if (editingId) {
+      const idx = prompts.findIndex(p => p.id === editingId);
+      if (idx !== -1) prompts[idx] = obj;
+      showToast('✅ 提示詞已成功更新');
+    } else {
+      prompts.unshift(obj);
+      showToast('✅ 提示詞已新增');
+    }
+    
+    renderAll();
+    renderAdminList();
+    resetForm();
+    switchAdminTab('list', document.querySelectorAll('.admin-tab')[1]);
+  } catch (err) {
+    console.error('儲存失敗:', err);
+    showToast('❌ 儲存失敗，請檢查資料庫權限或連線');
+  } finally {
+    saveBtn.innerHTML = originalText;
+    saveBtn.disabled = false;
+  }
+}
+
+function editPrompt(id) {
+  const p = prompts.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  document.getElementById('f-title').value = p.title;
+  document.getElementById('f-category').value = p.category || '';
+  document.getElementById('f-desc').value = p.desc || '';
+  document.getElementById('f-tags').value = (p.tags||[]).join(', ');
+  document.getElementById('f-prompt').value = p.prompt;
+  
+  const isBase64 = p.image && p.image.startsWith('data:');
+  document.getElementById('f-img-url').value = isBase64 ? '' : (p.image || '');
+  
+  document.getElementById('form-mode-title').textContent = '編輯提示詞';
+  
+  if (p.image) {
+    const prev = document.getElementById('img-preview');
+    prev.src = p.image; prev.style.display = 'block';
+    currentImgData = isBase64 ? p.image : '';
+  } else {
+    document.getElementById('img-preview').style.display = 'none';
+    currentImgData = '';
+  }
+  
+  switchAdminTab('add', document.querySelectorAll('.admin-tab')[0]);
+  document.querySelector('.admin-content').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function deletePrompt(id) {
+  if (!confirm('⚠️ 確定要刪除這條提示詞嗎？此操作無法還原。')) return;
+  
+  try {
+    const { error } = await supabase.from('prompts').delete().eq('id', id);
+    if (error) throw error;
+    
+    prompts = prompts.filter(p => p.id !== id);
+    renderAll();
+    renderAdminList();
+    showToast('🗑️ 提示詞已刪除');
+  } catch (err) {
+    console.error('刪除失敗:', err);
+    showToast('❌ 刪除失敗');
+  }
+}
+
+function resetForm() {
+  editingId = null; currentImgData = '';
+  ['f-title','f-category','f-desc','f-tags','f-prompt','f-img-url'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('img-input').value = '';
+  const prev = document.getElementById('img-preview');
+  prev.src = ''; prev.style.display = 'none';
+  document.getElementById('form-mode-title').textContent = '新增提示詞';
+}
+
+// ─── IMAGE ─────────────────────────────────────────────────
+function handleImageUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  
+  // Base64 會佔用較多資料庫 string 空間，建議維持在 500KB 以下
+  if (file.size > 500 * 1024) { 
+    alert('圖片容量太大！請上傳小於 500KB 的圖片，或改用「圖片網址」。\n(若需支援大圖，建議未來串接 Supabase Storage)'); 
+    input.value = '';
+    return; 
+  }
+  const reader = new FileReader();
+  reader.onload = e => {
+    currentImgData = e.target.result;
+    const prev = document.getElementById('img-preview');
+    prev.src = currentImgData; prev.style.display = 'block';
+    document.getElementById('f-img-url').value = '';
+  };
+  reader.readAsDataURL(file);
+}
+function handleUrlInput(input) {
+  const url = input.value.trim();
+  if (url) { 
+    currentImgData = ''; 
+    document.getElementById('img-input').value = '';
+    const prev = document.getElementById('img-preview');
+    prev.src = url; 
+    prev.style.display = 'block';
+    prev.onerror = () => { prev.style.display = 'none'; }
+  } else {
+    document.getElementById('img-preview').style.display = 'none';
+  }
+}
+
+// ─── UTILS ─────────────────────────────────────────────────
+function esc(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => showToast('✅ 提示詞已複製到剪貼簿')).catch(() => showToast('❌ 複製失敗，請手動選取複製'));
+}
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; 
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── INIT ──────────────────────────────────────────────────
+async function initApp() {
+  // 從 Supabase 抓取資料
+  prompts = await loadData();
+  
+  // 如果資料庫是空的，可自動寫入 Demo 資料
+  if (prompts.length === 0) {
+    await seedDemoData();
+  }
+  
+  renderAll();
+}
+
+async function seedDemoData() {
+  const demo = [
+    {
+      id:'p_demo1', title:'電影感人像 (Cinematic)', category:'人像',
+      desc:'適用於 Midjourney / FLUX，生成具備電影感光線的人像作品。光影極佳。',
+      prompt:'cinematic portrait of a woman, golden hour lighting, shallow depth of field, film grain, 35mm lens, soft bokeh background, editorial style, ARRI Alexa look, highly detailed skin texture --ar 16:9',
+      tags:['電影感','人像','黃金時刻', '攝影'], image:'',
+      createdAt: Date.now(), updatedAt: Date.now()
+    },
+    {
+      id:'p_demo2', title:'賽博朋克未來城市', category:'場景',
+      desc:'霓虹燈閃爍、雨夜街景，適合生成賽博朋克風格城市場景。',
+      prompt:'cyberpunk city at night, neon signs reflecting on wet pavement, dense urban architecture, holographic advertisements, fog and rain, dark atmosphere, cinematic composition, ultra-detailed, 8K, unreal engine 5 render',
+      tags:['賽博朋克','城市','夜景', '科幻'], image:'',
+      createdAt: Date.now(), updatedAt: Date.now()
+    }
+  ];
+  
+  // 將 Demo 寫入 Supabase
+  await supabase.from('prompts').upsert(demo);
+  prompts = demo;
+}
+
+// 啟動應用程式
+initApp();
+</script>
+
+</body>
+</html>
